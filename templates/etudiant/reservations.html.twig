@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mes réservations{% endblock %}
+{% block body %}
+<h1 class="h3 mb-3">Mes réservations</h1>
+<div class="card shadow-sm"><table class="table table-striped align-middle mb-0">
+    <thead class="table-dark"><tr><th>Livre</th><th>Réservé le</th><th>Expire le</th><th>Statut</th><th class="text-end">Action</th></tr></thead>
+    <tbody>
+    {% for r in reservations %}
+        <tr>
+            <td>{{ r.livre.titre }}</td>
+            <td>{{ r.dateReservation|date('d/m/Y H:i') }}</td>
+            <td>{{ r.dateExpiration|date('d/m/Y H:i') }}</td>
+            <td>
+                {% if r.statut == 'ACTIVE' and r.expiree %}<span class="badge bg-danger">Expirée</span>
+                {% elseif r.statut == 'ACTIVE' %}<span class="badge bg-success">Active</span>
+                {% elseif r.statut == 'HONOREE' %}<span class="badge bg-primary">Empruntée</span>
+                {% else %}<span class="badge bg-secondary">Annulée</span>{% endif %}
+            </td>
+            <td class="text-end">
+                {% if r.statut == 'ACTIVE' and not r.expiree %}
+                <form method="post" action="{{ path('etudiant_annuler', {id: r.id}) }}" class="d-inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('annuler' ~ r.id) }}">
+                    <button class="btn btn-sm btn-outline-danger">Annuler</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="5" class="text-center text-muted">Aucune réservation</td></tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{% endblock %}

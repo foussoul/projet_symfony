@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Éditeur{% endblock %}
+
+{% block body %}
+<h1 class="h3 mb-3">{{ editeur.nomEditeur }}</h1>
+<div class="card shadow-sm mb-3">
+    <table class="table mb-0">
+        <tr><th style="width:200px">Id</th><td>{{ editeur.id }}</td></tr>
+        <tr><th>Pays</th><td>{{ editeur.pays }}</td></tr>
+        <tr><th>Adresse</th><td>{{ editeur.adresse }}</td></tr>
+        <tr><th>Téléphone</th><td>{{ editeur.telephone }}</td></tr>
+    </table>
+</div>
+<a href="{{ path('app_editeur_index') }}" class="btn btn-secondary">Retour</a>
+<a href="{{ path('app_editeur_edit', {'id': editeur.id}) }}" class="btn btn-warning">Modifier</a>
+{{ include('editeur/_delete_form.html.twig') }}
+{% endblock %}

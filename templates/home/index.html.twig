@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}bibliothèque · Votre bibliothèque{% endblock %}
+
+{% block hero %}
+<section class="hero mb-5" style="margin-top:-1.5rem">
+    <div class="container position-relative" style="z-index:1">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1 class="mb-3">Le plaisir de lire,<br>à portée de clic <i class="bi bi-stars"></i></h1>
+                <p class="lead mb-4">Parcourez le catalogue, réservez vos livres préférés et venez les récupérer en bibliothèque, en toute simplicité.</p>
+                <a href="{{ path('app_register') }}" class="btn btn-pink-light btn-lg px-4 me-2">Créer mon compte</a>
+                <a href="{{ path('app_login') }}" class="btn btn-outline-light btn-lg px-4">Se connecter</a>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block text-center">
+                <i class="bi bi-book-half" style="font-size:9rem;opacity:.9"></i>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block body %}
+<div class="row g-3 justify-content-center mb-5" style="margin-top:-4.5rem;position:relative;z-index:2">
+    <div class="col-6 col-md-3"><div class="stat-box"><div class="nb">{{ nbLivres }}</div>livres au catalogue</div></div>
+    <div class="col-6 col-md-3"><div class="stat-box"><div class="nb">24h</div>pour récupérer sa réservation</div></div>
+</div>
+
+<h2 class="text-center mb-4">Comment ça marche ?</h2>
+<div class="row g-4 mb-5">
+    <div class="col-md-4"><div class="card feature-card">
+        <div class="feature-icon"><i class="bi bi-search-heart"></i></div>
+        <h5>1. Cherchez</h5>
+        <p class="mb-0 text-muted">Recherchez par catégorie, auteur ou éditeur.</p>
+    </div></div>
+    <div class="col-md-4"><div class="card feature-card">
+        <div class="feature-icon"><i class="bi bi-bookmark-heart"></i></div>
+        <h5>2. Réservez</h5>
+        <p class="mb-0 text-muted">Réservez en un clic, le livre vous attend pendant 24h.</p>
+    </div></div>
+    <div class="col-md-4"><div class="card feature-card">
+        <div class="feature-icon"><i class="bi bi-bag-heart"></i></div>
+        <h5>3. Empruntez</h5>
+        <p class="mb-0 text-muted">Passez voir l'agent de la bibliothèque et repartez avec votre livre.</p>
+    </div></div>
+</div>
+
+{% if derniers|length %}
+<h2 class="text-center mb-4">Dernières nouveautés</h2>
+<div class="row g-4 mb-4">
+    {% for l in derniers %}
+    <div class="col-md-4"><div class="card book-card">
+        <div class="book-cover"><i class="bi bi-book"></i></div>
+        <h5>{{ l.titre }}</h5>
+        <p class="text-muted mb-1">
+            {% for a in l.auteurs %}{{ a.prenom }} {{ a.nom }}{% if not loop.last %}, {% endif %}{% endfor %}
+        </p>
+        <span class="badge" style="background:var(--rose-100);color:var(--rose-600)">{{ l.categorie ? l.categorie.designation : '-' }}</span>
+    </div></div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

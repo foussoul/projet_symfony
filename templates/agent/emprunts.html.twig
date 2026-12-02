@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ titre }}{% endblock %}
+{% block body %}
+<h1 class="h3 mb-3">{{ titre }}</h1>
+<div class="card shadow-sm"><table class="table table-striped mb-0 align-middle">
+    <thead class="table-dark"><tr><th>Livre</th><th>Étudiant</th><th>Emprunté le</th><th>Retour prévu</th><th>Retourné le</th><th class="text-end">Action</th></tr></thead>
+    <tbody>
+    {% for e in emprunts %}
+        <tr>
+            <td>{{ e.livre.titre }}</td>
+            <td>{{ e.user.prenom }} {{ e.user.nom }}</td>
+            <td>{{ e.dateEmprunt|date('d/m/Y') }}</td>
+            <td>{{ e.dateRetourPrevue|date('d/m/Y') }}
+                {% if e.enRetard %}<span class="badge bg-danger">En retard</span>{% endif %}</td>
+            <td>{{ e.dateRetourEffective ? e.dateRetourEffective|date('d/m/Y H:i') : '-' }}</td>
+            <td class="text-end">
+                {% if not e.retourne %}
+                <form method="post" action="{{ path('agent_emprunt_retour', {id: e.id}) }}" class="d-inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('retour' ~ e.id) }}">
+                    <button class="btn btn-sm btn-primary">Enregistrer le retour</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6" class="text-center text-muted">Aucun enregistrement</td></tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{% endblock %}

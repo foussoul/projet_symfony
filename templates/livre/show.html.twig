@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ livre.titre }}{% endblock %}
+
+{% block body %}
+<h1 class="h3 mb-3">{{ livre.titre }}</h1>
+<div class="card shadow-sm mb-3">
+    <table class="table mb-0">
+        <tr><th style="width:200px">Auteur(s)</th>
+            <td>{% for a in livre.auteurs %}{{ a.prenom }} {{ a.nom }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+        <tr><th>Catégorie</th><td>{{ livre.categorie ? livre.categorie.designation : '-' }}</td></tr>
+        <tr><th>Éditeur</th><td>{{ livre.editeur ? livre.editeur.nomEditeur : '-' }}</td></tr>
+        <tr><th>Nombre de pages</th><td>{{ livre.nbPages }}</td></tr>
+        <tr><th>Date d'édition</th><td>{{ livre.dateEdition ? livre.dateEdition|date('d/m/Y') : '' }}</td></tr>
+        <tr><th>Exemplaires</th><td>{{ livre.nbExemplaires }}</td></tr>
+        <tr><th>Prix</th><td>{{ livre.prix|number_format(2, ',', ' ') }} DT</td></tr>
+        <tr><th>ISBN</th><td>{{ livre.isbn }}</td></tr>
+    </table>
+</div>
+<a href="{{ path('app_livre_index') }}" class="btn btn-secondary">Retour</a>
+<a href="{{ path('app_livre_edit', {'id': livre.id}) }}" class="btn btn-warning">Modifier</a>
+{{ include('livre/_delete_form.html.twig') }}
+{% endblock %}

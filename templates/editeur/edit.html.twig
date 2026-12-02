@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'éditeur{% endblock %}
+
+{% block body %}
+<h1 class="h3 mb-3">Modifier : {{ editeur.nomEditeur }}</h1>
+<div class="card shadow-sm"><div class="card-body">
+    {{ include('editeur/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+</div></div>
+{% endblock %}

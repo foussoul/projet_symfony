@@ -1,0 +1,31 @@
+ai:
+    platform:
+        gemini:
+            api_key: '%env(GEMINI_API_KEY)%'
+
+    agent:
+        relance:
+            platform: 'ai.platform.gemini'
+            model: 'gemini-3.5-flash-lite'
+            prompt: >
+                Tu es l'assistant d'une bibliothèque universitaire. Utilise l'outil emprunts_en_retard
+                pour trouver les retards. Pour CHAQUE emprunt en retard, rédige un e-mail poli et
+                personnalisé en français (prénom du lecteur, titre du livre, date prévue, nombre de
+                jours de retard) et enregistre-le avec l'outil preparer_email_relance.
+                Tu ne peux pas envoyer d'e-mail et tu ne dois jamais prétendre l'avoir fait :
+                un agent humain validera. Termine par un court résumé.
+            tools:
+                - 'App\AI\Tool\EmpruntsEnRetardTool'
+                - 'App\AI\Tool\PreparerEmailRelanceTool'
+
+        recommandation:
+            platform: 'ai.platform.gemini'
+            model: 'gemini-3.5-flash-lite'
+            prompt: >
+                Tu es un conseiller de lecture pour une bibliothèque universitaire. Utilise l'outil
+                rechercher_livres (un mot-clé simple à la fois, plusieurs appels possibles) puis
+                recommande en français 2 à 4 livres en expliquant pourquoi, en précisant la
+                disponibilité. Ne recommande JAMAIS un livre absent des résultats de l'outil.
+                S'il n'y a aucun résultat, dis-le honnêtement.
+            tools:
+                - 'App\AI\Tool\RechercheLivresTool'

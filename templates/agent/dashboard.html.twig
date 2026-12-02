@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+{% block title %}Tableau de bord{% endblock %}
+{% block body %}
+<div class="dash-hello">
+    <h1 class="h2">Bonjour {{ app.user.prenom }} <i class="bi bi-stars"></i></h1>
+    <p class="mb-0 mt-2 opacity-75">Voici l'état de la bibliothèque aujourd'hui.</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-2"><a class="card dash-stat" href="{{ path('app_livre_index') }}">
+        <div class="icon"><i class="bi bi-book"></i></div><div class="nb">{{ nbLivres }}</div><small class="text-muted">Livres</small></a></div>
+    <div class="col-6 col-lg-2"><a class="card dash-stat" href="{{ path('agent_non_retournes') }}">
+        <div class="icon"><i class="bi bi-arrow-left-right"></i></div><div class="nb">{{ nbEnCours }}</div><small class="text-muted">Emprunts en cours</small></a></div>
+    <div class="col-6 col-lg-2"><a class="card dash-stat {{ nbRetards > 0 ? 'alert-stat' : '' }}" href="{{ path('agent_non_retournes') }}">
+        <div class="icon"><i class="bi bi-exclamation-triangle"></i></div><div class="nb">{{ nbRetards }}</div><small class="text-muted">En retard</small></a></div>
+    <div class="col-6 col-lg-2"><a class="card dash-stat" href="{{ path('agent_reservations') }}">
+        <div class="icon"><i class="bi bi-bookmark-heart"></i></div><div class="nb">{{ nbReservations }}</div><small class="text-muted">Réservations</small></a></div>
+    <div class="col-6 col-lg-2"><a class="card dash-stat" href="{{ path('agent_utilisateurs') }}">
+        <div class="icon"><i class="bi bi-people"></i></div><div class="nb">{{ nbUsers }}</div><small class="text-muted">Utilisateurs</small></a></div>
+    <div class="col-6 col-lg-2"><a class="card dash-stat" href="{{ path('agent_relances') }}">
+        <div class="icon"><i class="bi bi-envelope-heart"></i></div><div class="nb">{{ nbBrouillons }}</div><small class="text-muted">Mails à valider</small></a></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card"><div class="card-body">
+            <h5 class="mb-3">Retards à relancer</h5>
+            {% for e in retards %}
+                <div class="d-flex justify-content-between align-items-center py-2 {{ not loop.last ? 'border-bottom' : '' }}">
+                    <div>
+                        <strong>{{ e.livre.titre }}</strong><br>
+                        <small class="text-muted">{{ e.user.prenom }} {{ e.user.nom }}</small>
+                    </div>
+                    <span class="badge bg-danger">{{ e.dateRetourPrevue|date('d/m/Y') }}</span>
+                </div>
+            {% else %}
+                <p class="text-muted mb-0">Aucun retard, tout est en ordre <i class="bi bi-emoji-smile"></i></p>
+            {% endfor %}
+            {% if nbRetards > 0 %}
+                <a href="{{ path('agent_relances') }}" class="btn btn-primary btn-sm mt-3"><i class="bi bi-stars"></i> Préparer les relances avec l'IA</a>
+            {% endif %}
+        </div></div>
+    </div>
+
+    <div class="col-lg-5">
+        <h5 class="mb-3">Accès rapide</h5>
+        <div class="d-grid gap-2">
+            <a class="quick-link" href="{{ path('agent_reservations') }}"><i class="bi bi-bookmark-check"></i> Enregistrer un emprunt</a>
+            <a class="quick-link" href="{{ path('agent_non_retournes') }}"><i class="bi bi-box-arrow-in-left"></i> Enregistrer un retour</a>
+            <a class="quick-link" href="{{ path('app_livre_new') }}"><i class="bi bi-plus-circle"></i> Ajouter un livre</a>
+            <a class="quick-link" href="{{ path('agent_emprunts') }}"><i class="bi bi-clock-history"></i> Historique des emprunts</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

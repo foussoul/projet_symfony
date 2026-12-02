@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+{% block title %}Assistant de lecture{% endblock %}
+{% block body %}
+<h1 class="h3 mb-3"><i class="bi bi-stars"></i> Assistant de lecture</h1>
+<p class="text-muted">Décris ce que tu aimes ou ce que tu cherches, l'assistant te propose des livres du catalogue.</p>
+
+<div class="card mb-4"><div class="card-body">
+    <form method="post">
+        <input type="hidden" name="_token" value="{{ csrf_token('assistant') }}">
+        <label for="demande" class="form-label">Ta demande</label>
+        <textarea id="demande" name="demande" class="form-control mb-3" rows="3" maxlength="500"
+            placeholder="Ex : je cherche un roman français classique">{{ demande }}</textarea>
+        <button class="btn btn-primary"><i class="bi bi-send-heart"></i> Demander</button>
+    </form>
+</div></div>
+
+{% if reponse %}
+<div class="card"><div class="card-body">
+    <h5 class="mb-3">Mes recommandations</h5>
+    <div>{{ reponse|nl2br }}</div>
+    <a href="{{ path('etudiant_livres') }}" class="btn btn-outline-primary btn-sm mt-3">Voir le catalogue pour réserver</a>
+</div></div>
+{% endif %}
+{% endblock %}

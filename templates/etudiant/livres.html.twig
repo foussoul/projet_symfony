@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+{% block title %}Catalogue{% endblock %}
+{% block body %}
+<h1 class="h3 mb-3">Catalogue des livres</h1>
+
+<div class="card shadow-sm mb-4"><div class="card-body">
+    {{ form_start(form, {attr: {class: 'row g-2 align-items-end'}}) }}
+        <div class="col-md-3">{{ form_row(form.q) }}</div>
+        <div class="col-md-3">{{ form_row(form.categorie) }}</div>
+        <div class="col-md-2">{{ form_row(form.auteur) }}</div>
+        <div class="col-md-2">{{ form_row(form.editeur) }}</div>
+        <div class="col-md-2 mb-3">
+            <button class="btn btn-primary">Rechercher</button>
+            <a href="{{ path('etudiant_livres') }}" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    {{ form_end(form, {render_rest: false}) }}
+</div></div>
+
+<div class="card shadow-sm"><div class="table-responsive">
+<table class="table table-striped align-middle mb-0">
+    <thead class="table-dark">
+        <tr><th>Titre</th><th>Auteur(s)</th><th>Catégorie</th><th>Éditeur</th><th>Disponibles</th><th class="text-end">Action</th></tr>
+    </thead>
+    <tbody>
+    {% for livre in livres %}
+        {% set dispo = dispos[livre.id] %}
+        <tr>
+            <td>{{ livre.titre }}</td>
+            <td>{% for a in livre.auteurs %}{{ a.prenom }} {{ a.nom }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+            <td>{{ livre.categorie ? livre.categorie.designation : '-' }}</td>
+            <td>{{ livre.editeur ? livre.editeur.nomEditeur : '-' }}</td>
+            <td><span class="badge {{ dispo > 0 ? 'bg-success' : 'bg-danger' }}">{{ dispo > 0 ? dispo : 'Indisponible' }}</span></td>
+            <td class="text-end">
+                {% if dispo > 0 %}
+                <form method="post" action="{{ path('etudiant_reserver', {id: livre.id}) }}" class="d-inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('reserver' ~ livre.id) }}">
+                    <button class="btn btn-sm btn-success">Réserver</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6" class="text-center text-muted">Aucun livre trouvé</td></tr>
+    {% endfor %}
+    </tbody>
+</table></div></div>
+{% endblock %}

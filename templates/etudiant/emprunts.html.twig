@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mes emprunts{% endblock %}
+{% block body %}
+<h1 class="h3 mb-3">Mes emprunts</h1>
+<div class="card shadow-sm"><table class="table table-striped mb-0">
+    <thead class="table-dark"><tr><th>Livre</th><th>Emprunté le</th><th>Retour prévu</th><th>Retourné le</th></tr></thead>
+    <tbody>
+    {% for e in emprunts %}
+        <tr>
+            <td>{{ e.livre.titre }}</td>
+            <td>{{ e.dateEmprunt|date('d/m/Y') }}</td>
+            <td>{{ e.dateRetourPrevue|date('d/m/Y') }}
+                {% if e.enRetard %}<span class="badge bg-danger">En retard</span>{% endif %}</td>
+            <td>{{ e.dateRetourEffective ? e.dateRetourEffective|date('d/m/Y H:i') : '-' }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="4" class="text-center text-muted">Aucun emprunt</td></tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{% endblock %}

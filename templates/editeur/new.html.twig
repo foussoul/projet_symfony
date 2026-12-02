@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel éditeur{% endblock %}
+
+{% block body %}
+<h1 class="h3 mb-3">Nouvel éditeur</h1>
+<div class="card shadow-sm"><div class="card-body">
+    {{ include('editeur/_form.html.twig') }}
+</div></div>
+{% endblock %}

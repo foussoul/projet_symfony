@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+{% block title %}Réservations{% endblock %}
+{% block body %}
+<h1 class="h3 mb-3">Réservations actives</h1>
+<div class="card shadow-sm"><table class="table table-striped mb-0 align-middle">
+    <thead class="table-dark"><tr><th>Livre</th><th>Étudiant</th><th>Réservé le</th><th>Expire le</th><th class="text-end">Action</th></tr></thead>
+    <tbody>
+    {% for r in reservations %}
+        <tr>
+            <td>{{ r.livre.titre }}</td>
+            <td>{{ r.user.prenom }} {{ r.user.nom }}</td>
+            <td>{{ r.dateReservation|date('d/m/Y H:i') }}</td>
+            <td>{{ r.dateExpiration|date('d/m/Y H:i') }}
+                {% if r.expiree %}<span class="badge bg-danger">Expirée</span>{% endif %}</td>
+            <td class="text-end">
+                <form method="post" action="{{ path('agent_emprunt_new', {id: r.id}) }}" class="d-inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('emprunt' ~ r.id) }}">
+                    <button class="btn btn-sm btn-success">Enregistrer l'emprunt</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="5" class="text-center text-muted">Aucune réservation active</td></tr>
+    {% endfor %}
+    </tbody>
+</table></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+<form method="post" action="{{ path('app_editeur_delete', {'id': editeur.id}) }}"
+      onsubmit="return confirm('Supprimer cet éditeur ?');" class="d-inline">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ editeur.id) }}">
+    <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+</form>
